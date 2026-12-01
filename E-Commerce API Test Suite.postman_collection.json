@@ -1,0 +1,975 @@
+{
+  "info": {
+    "_collection_link": "https://go.postman.co/collection/60065192-6037e2a1-6fe7-4e6e-a238-26ebf87dd666?source=collection_link",
+    "_exporter_id": "60065192",
+    "_postman_id": "6037e2a1-6fe7-4e6e-a238-26ebf87dd666",
+    "name": "E-Commerce API Test Suite",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "item": [
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response contains products\", function () {",
+                  "    let jasonData = pm.response.json();",
+                  "    pm.expect(jasonData.products).to.not.be.empty;",
+                  "});",
+                  "pm.test(\"Response contains products\", function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.products.length).to.be.above(0);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Get All Products",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "raw": "{{Dummy_Url}}/products"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "Smoke Tests"
+    },
+    {
+      "item": [
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"Products array exists\", function () {",
+                  "    pm.expect(jsonData.products).to.exist;",
+                  "});",
+                  "pm.test(\"At least one products found\", function () {",
+                  "    pm.expect(jsonData.products.length).to.be.above(0);",
+                  "});",
+                  "pm.test(\"Response contains total field\", function () {",
+                  "    pm.expect(jsonData.total).to.exist;",
+                  "});  ",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Search Products",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "products",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "phone"
+                }
+              ],
+              "raw": "{{Dummy_Url}}/products/search?q=phone"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const categories = pm.response.json();",
+                  "pm.test(\"categories array exists\", function () {",
+                  "    pm.expect(categories).to.be.an(\"array\");",
+                  "});",
+                  "pm.test(\"At least one category exists\", function () {",
+                  "    pm.expect(categories.length).to.be.above(0);",
+                  "});",
+                  "pm.test(\"Contains smartphones category\", function () {",
+                  "    const categoryNames = categories.map(c => c.slug || c.name || c);",
+                  "    pm.expect(categoryNames.join(\" \")).to.include(\"smartphones\");",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Get Product Categories",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "products",
+                "categories"
+              ],
+              "raw": "{{Dummy_Url}}/products/categories"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "Product Tests"
+    },
+    {
+      "item": [
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const response = pm.response.json();",
+                  "pm.test(\"Users array exists\", function () {",
+                  "    pm.expect(response.users).to.exist; ",
+                  "});",
+                  "pm.test(\"At least one user exists\", function () {",
+                  "    pm.expect(response.users.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test(\"First user has email\", function () {",
+                  "    pm.expect(response.users[0].email).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"First user has firstName\", function () {",
+                  "    pm.expect(response.users[0].firstName).to.exist;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Get All Users",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "users"
+              ],
+              "raw": "{{Dummy_Url}}/users"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const user = pm.response.json();",
+                  "pm.test(\"Response contains user information\", function () {",
+                  "    pm.expect(user.id).to.equal(1);",
+                  "    pm.expect(user.firstName).to.equal(\"Emily\");",
+                  "    pm.expect(user.lastName).to.equal(\"Johnson\");",
+                  "    pm.expect(user.email).to.equal(\"emily.johnson@x.dummyjson.com\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Get User By ID",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ],
+              "raw": "{{Dummy_Url}}/users/1"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Users array exists\", function () {",
+                  "    pm.expect(response.users).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"At least one user found\", function () {",
+                  "    pm.expect(response.users.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test(\"User contains Emily\", function () {",
+                  "    const userData = JSON.stringify(response.users);",
+                  "    pm.expect(userData.toLowerCase())",
+                  "      .to.include(\"emily\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Benutzer suchen",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "users",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "emily"
+                }
+              ],
+              "raw": "{{Dummy_Url}}/users/search?q=emily"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "User Tests"
+    },
+    {
+      "item": [
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const responseJson = pm.response.json();",
+                  "pm.test(\"Response contains accessToken\", function () {",
+                  "    pm.expect(responseJson.accessToken).to.exist;",
+                  "});",
+                  "pm.test(\"User ID exists\", function () {",
+                  "    pm.expect(responseJson.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"Username is emilys\", function () {",
+                  "    pm.expect(responseJson.username).to.eql(\"emilys\");",
+                  "});",
+                  "pm.environment.set(\"accessToken\", responseJson.accessToken);",
+                  "pm.test(\"Access token is available\", function () {",
+                  "    pm.expect(responseJson.accessToken).to.not.be.null;",
+                  "    });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Successful Login",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"username\": \"emilys\",\r\n  \"password\": \"emilyspass\"\r\n}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "raw": "{{Dummy_Url}}/auth/login"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{accessToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ],
+              "raw": "{{Dummy_Url}}/auth/me"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "Authentication Tests"
+    },
+    {
+      "item": [
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "const response = pm.response.json();",
+                  "pm.test(\"Response message is 'Invalid credentials'\", function () {",
+                  "    pm.expect(response.message).to.eql(\"Invalid credentials\");",
+                  "});",
+                  "pm.test(\"No access token returned\", function () {",
+                  "    pm.expect(response.accessToken).to.be.undefined;",
+                  "});",
+                  "",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Invalid Login",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"username\": \"emilys\",\r\n  \"password\": \"falschesPasswort\"\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "raw": "{{Dummy_Url}}/auth/login"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "const responseBody = pm.response.json();",
+                  "pm.test(\"Response body contains 'Access Token is required'\", function () {",
+                  "    pm.expect(responseBody.message).to.eql(\"Access Token is required\");",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Current User Without Token",
+          "request": {
+            "auth": {
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ],
+              "raw": "{{Dummy_Url}}/auth/me"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Message exists\", function () {",
+                  "    pm.expect(response.message).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"Invalid token message\", function () {",
+                  "    pm.expect(response.message)",
+                  "      .to.include(\"Invalid\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Invalid Token",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{auth_secret_0ve8}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ],
+              "raw": "{{Dummy_Url}}/auth/me"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "const responseBody = pm.response.json();",
+                  "pm.test(\"Response body contains correct message\", function () {",
+                  "    pm.expect(responseBody.message).to.eql(\"User with id '99999' not found\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Get User By Invalid ID",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "users",
+                "99999"
+              ],
+              "raw": "{{Dummy_Url}}/users/99999"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "const responseBody = pm.response.json();",
+                  "pm.test(\"Response body contains the correct message\", function () {",
+                  "    pm.expect(responseBody.message).to.include(\"Cart with id '1233444' not found\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Cart By Invalid ID",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "carts",
+                "1233444"
+              ],
+              "raw": "{{Dummy_Url}}/carts/1233444"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "Negative Tests"
+    },
+    {
+      "item": [
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response contains products\", function () {",
+                  "    let jasonData = pm.response.json();",
+                  "    pm.expect(jasonData.products).to.not.be.empty;",
+                  "});",
+                  "pm.test(\"Response contains products\", function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.products.length).to.be.above(0);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Get All Products",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "raw": "{{Dummy_Url}}/products"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const jsonData = pm.response.json();",
+                  "",
+                  "pm.test(\"Products array exists\", function () {",
+                  "    pm.expect(jsonData.products).to.exist;",
+                  "});",
+                  "pm.test(\"At least one products found\", function () {",
+                  "    pm.expect(jsonData.products.length).to.be.above(0);",
+                  "});",
+                  "pm.test(\"Response contains total field\", function () {",
+                  "    pm.expect(jsonData.total).to.exist;",
+                  "});  ",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Search Products",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "products",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "phone"
+                }
+              ],
+              "raw": "{{Dummy_Url}}/products/search?q=phone"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const user = pm.response.json();",
+                  "pm.test(\"Response contains user information\", function () {",
+                  "    pm.expect(user.id).to.equal(1);",
+                  "    pm.expect(user.firstName).to.equal(\"Emily\");",
+                  "    pm.expect(user.lastName).to.equal(\"Johnson\");",
+                  "    pm.expect(user.email).to.equal(\"emily.johnson@x.dummyjson.com\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Get User By ID",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ],
+              "raw": "{{Dummy_Url}}/users/1"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const responseJson = pm.response.json();",
+                  "pm.test(\"Response contains accessToken\", function () {",
+                  "    pm.expect(responseJson.accessToken).to.exist;",
+                  "});",
+                  "pm.test(\"User ID exists\", function () {",
+                  "    pm.expect(responseJson.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"Username is emilys\", function () {",
+                  "    pm.expect(responseJson.username).to.eql(\"emilys\");",
+                  "});",
+                  "pm.environment.set(\"accessToken\", responseJson.accessToken);",
+                  "pm.test(\"Access token is available\", function () {",
+                  "    pm.expect(responseJson.accessToken).to.not.be.null;",
+                  "    });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Successful Login",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"username\": \"emilys\",\r\n  \"password\": \"emilyspass\"\r\n}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "raw": "{{Dummy_Url}}/auth/login"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{accessToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ],
+              "raw": "{{Dummy_Url}}/auth/me"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const cart = pm.response.json();",
+                  "",
+                  "pm.test(\"Cart ID is 1\", function () {",
+                  "    pm.expect(cart.id).to.eql(1);",
+                  "});",
+                  "",
+                  "pm.test(\"Products array exists\", function () {",
+                  "    pm.expect(cart.products).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"Cart contains products\", function () {",
+                  "    pm.expect(cart.products.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test(\"Total exists\", function () {",
+                  "    pm.expect(cart.total).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"User ID exists\", function () {",
+                  "    pm.expect(cart.userId).to.exist;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Cart By ID",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "carts",
+                "1"
+              ],
+              "raw": "{{Dummy_Url}}/carts/1"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "Regression Tests"
+    },
+    {
+      "item": [
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Carts array exists\", function () {",
+                  "    pm.expect(response.carts).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"At least one cart exists\", function () {",
+                  "    pm.expect(response.carts.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test(\"First cart contains products\", function () {",
+                  "    pm.expect(response.carts[0].products).to.exist;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Get All Carts",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "carts"
+              ],
+              "raw": "{{Dummy_Url}}/carts"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const cart = pm.response.json();",
+                  "",
+                  "pm.test(\"Cart ID is 1\", function () {",
+                  "    pm.expect(cart.id).to.eql(1);",
+                  "});",
+                  "",
+                  "pm.test(\"Products array exists\", function () {",
+                  "    pm.expect(cart.products).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"Cart contains products\", function () {",
+                  "    pm.expect(cart.products.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test(\"Total exists\", function () {",
+                  "    pm.expect(cart.total).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"User ID exists\", function () {",
+                  "    pm.expect(cart.userId).to.exist;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Cart By ID",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{Dummy_Url}}"
+              ],
+              "path": [
+                "carts",
+                "1"
+              ],
+              "raw": "{{Dummy_Url}}/carts/1"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "Cart Tests"
+    }
+  ]
+}
