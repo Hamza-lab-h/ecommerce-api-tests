@@ -1,4 +1,4 @@
-E-Commerce API Test Suite
+E-Commerce API Test Suite (Learning Projekt)
 API-Testautomatisierungsprojekt mit Postman und Newman auf Basis der DummyJSON API
 
 Verwendete Tools
